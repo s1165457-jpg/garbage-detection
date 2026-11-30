@@ -5,8 +5,10 @@ A real-time garbage-sorting detector built with **YOLOv8 (Ultralytics)**, OpenCV
 > **Team project** — developed with TEAM BUN for INT6064 at The Education University of Hong Kong (2025). My contributions: **training the YOLOv8 model** and the **main application program** (GUI integration, inference pipeline, detection-to-retraining feedback loop).
 
 <p align="center">
-  <img src="docs/results.png" width="600" alt="Training results"/>
+  <img src="docs/demo_camera_live.jpg" width="650" alt="Live webcam detection in the PyQt5 GUI"/>
 </p>
+
+<p align="center"><em>Live webcam inference in the PyQt5 application — recyclable waste detected at 85.7% confidence, ~0.09 s per frame.</em></p>
 
 ## What it does
 
@@ -30,7 +32,33 @@ A real-time garbage-sorting detector built with **YOLOv8 (Ultralytics)**, OpenCV
 | Frame | PyTorch + OpenCV + PyQt5 |
 | Evaluation | Precision / Recall / F1 curves and confusion matrix in `docs/` |
 
-Training curves and the confusion matrix exported by Ultralytics are included in [`docs/`](docs/) as the evaluation evidence. No accuracy figure is claimed in text — the plots are the source of truth.
+## Live demo
+
+<p align="center">
+  <img src="docs/demo_kitchen_bone.jpg" width="48%" alt="Kitchen waste detection"/>
+  <img src="docs/demo_recyclable_powerbank.jpg" width="48%" alt="Recyclable waste detection"/>
+</p>
+
+<p align="center"><em>Image mode: kitchen waste at 79.3% and recyclable waste at 82.9% confidence — ~0.1 s inference per image, with detection overlay and per-target result logging in the GUI.</em></p>
+
+## Training & evaluation
+
+<p align="center">
+  <img src="docs/results.png" width="600" alt="Training results"/><br/>
+  <em>Training curves (loss, mAP, precision/recall) across the run.</em>
+</p>
+
+<p align="center">
+  <img src="docs/val_batch2_pred.jpg" width="600" alt="Validation predictions"/>
+</p>
+
+<p align="center">
+  <img src="docs/val_batch2_labels.jpg" width="600" alt="Validation ground truth"/>
+</p>
+
+<p align="center"><em>Validation batch: model predictions (with detection boxes) vs. ground-truth labels.</em></p>
+
+Training curves, the confusion matrix (PR / F1 curves also in `docs/`) and validation-batch prediction samples are exported directly from Ultralytics `runs/train`. No accuracy figure is claimed in text — the plots are the source of truth.
 
 ## Repository contents
 
@@ -42,7 +70,7 @@ Training curves and the confusion matrix exported by Ultralytics are included in
 ├── imgTest.py / VideoTest.py / CameraTest.py   # three inference entry points
 ├── UIProgram/                  # PyQt5 desktop application
 ├── datasets/GarbageSorting/data.yaml           # dataset config (4 classes)
-├── docs/                       # training curves + confusion matrix
+├── docs/                       # demo screenshots + training curves + confusion matrix
 ├── requirements.txt
 └── CITATION.cff
 ```
